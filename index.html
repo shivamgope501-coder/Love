@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+      color: #b30059;
+      text-align: center;
+      padding: 50px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.4em;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #ff1493;
+      border: none;
+      color: white;
+      padding: 15px 32px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 50px;
+      margin: 10px;
+      transition: 0.3s;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #c71585;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-100vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hidden YouTube Background Music -->
+  <iframe
+    id="ytMusic"
+    width="0"
+    height="0"
+    src=""
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+
+  <!-- Floating Hearts -->
+  <div class="hearts">
+    <div class="heart" style="left:10%">❤️</div>
+    <div class="heart" style="left:25%">💖</div>
+    <div class="heart" style="left:40%">💕</div>
+    <div class="heart" style="left:55%">❤️</div>
+    <div class="heart" style="left:70%">💖</div>
+    <div class="heart" style="left:85%">💕</div>
+  </div>
+
+  <h1>Hey Beautiful 💕</h1>
+  <p>I have something very special to ask you…</p>
+
+  <button onclick="startLove()">Click Here 🌹</button>
+
+  <div id="question" class="popup hidden">
+    <h2>Will You Be My Valentine? 💑</h2>
+    <p>Please say yes 😘</p>
+
+    <button onclick="yes()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">Maybe 😏</button>
+  </div>
+
+  <script>
+    function startLove() {
+      document.getElementById("question").classList.remove("hidden");
+
+      // Play YouTube song after click
+      document.getElementById("ytMusic").src =
+        "https://www.youtube.com/embed/CnEqrgMlWLQ?autoplay=1&loop=1&playlist=CnEqrgMlWLQ";
+    }
+
+    function yes() {
+      alert(
+        "You just made my day 💖✨\n\n" +
+        "Thank you for saying YES 🥰\n" +
+        "This little moment means a lot to me ❤️"
+      );
+    }
+
+    function moveNo() {
+      let btn = document.getElementById("noBtn");
+      let x = Math.random() * (window.innerWidth - 150);
+      let y = Math.random() * (window.innerHeight - 150);
+      btn.style.position = "absolute";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
